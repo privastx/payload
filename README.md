@@ -2,6 +2,8 @@
 
 A browser-based REST API client (Postman-lite) built with React, Next.js, and TypeScript.
 
+![Screenshot](screenshot.png)
+
 ## Quick Start
 
 ```bash
