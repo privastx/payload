@@ -1,6 +1,6 @@
-# React Next.js TypeScript Template
+# Payload
 
-A minimal, production-ready starter template for building full-stack React applications with TypeScript, Next.js, and modern tooling.
+A browser-based REST API client (Postman-lite) built with React, Next.js, and TypeScript.
 
 ## Quick Start
 
@@ -11,47 +11,60 @@ npm run dev
 
 Open [http://localhost:3000](http://localhost:3000)
 
-## What's Included
+## Features
 
-**Core Stack:**
-
-- Next.js 14+ (App Router)
-- TypeScript 5+ (strict mode)
-- Tailwind CSS with dark mode
-- Zustand (client state)
-- Radix UI + class-variance-authority (UI primitives)
-- Sonner (toasts)
-- Lucide React (icons)
-
-**Tooling:**
-
-- ESLint + Prettier + lint-staged
-- Husky + commitlint (Conventional Commits)
-- GitHub Actions CI (lint, typecheck, build)
+- **REST API client** — Send HTTP requests (GET, POST, PUT, PATCH, DELETE, HEAD, OPTIONS)
+- **Request building** — URL, query parameters, headers, auth, request body
+- **Authentication** — Basic, Bearer Token, API Key
+- **Request body** — JSON, Text, XML, Form URL-encoded
+- **Response viewer** — Syntax-highlighted JSON/XML, raw view, headers, timing/stats
+- **Environments** — Variable sets with `{{variable}}` interpolation
+- **Collections** — Organize requests into collections and folders
+- **Code snippets** — Generate Fetch API and cURL snippets
+- **Data persistence** — Export/import collections and environments as JSON files
+- **Resizable panels** — Drag to resize request and response panels
 
 ## Project Structure
 
 ```
 src/
-├── app/              # Next.js App Router (pages, layouts)
+├── app/                  # Next.js App Router
+│   ├── (dashboard)/      # Main dashboard layout + page
+│   ├── layout.tsx        # Root layout
+│   └── globals.css       # Tailwind + CSS variables
 ├── components/
-│   ├── ui/           # Base UI primitives (Button, Input, Card)
-│   ├── layout/       # Header, Sidebar
-│   └── common/       # ErrorBoundary, Skeleton, EmptyState
-├── hooks/            # Shared hooks (debounce, local storage, media query)
-├── lib/              # Utilities (cn, formatBytes, formatDate)
-└── stores/           # Zustand stores
+│   ├── ui/               # Base UI primitives (Button, Input, Card)
+│   ├── layout/           # Header, Sidebar
+│   ├── request/          # RequestBuilder
+│   ├── response/         # ResponseViewer
+│   └── common/           # Splitter, ErrorBoundary
+├── hooks/                # Shared hooks
+├── lib/
+│   ├── persistence.ts    # Load/save/import/export data
+│   ├── requestExecutor.ts # HTTP execution + code snippets
+│   ├── utils.ts          # cn, formatBytes, formatDate
+│   └── variables.ts      # Variable interpolation
+├── stores/
+│   └── app-store.ts      # Zustand store (collections, environments, requests)
+└── types/
+    └── index.ts          # TypeScript type definitions
 ```
 
-## Building a Project
+## Data File Format
 
-This template uses a **composable spec system** — small, reusable documentation modules that are assembled per-project rather than hardcoded.
+Collections and environments are stored and exchanged as JSON files:
 
-1. **Define your project** — edit `docs/project_prompt.md` with your requirements
-2. **Select a project type** — `full-stack-multi-user` (auth + db + state + forms) or `frontend-only` (state + persistence + ui + hooks)
-3. **Implement the modules** — read the selected modules in `docs/modules/` and follow the implementation checklists
+```json
+{
+  "version": "1.0",
+  "exportedAt": "2026-05-21T12:00:00.000Z",
+  "environments": [...],
+  "activeEnvironmentId": "...",
+  "collections": [...]
+}
+```
 
-See [react-nextjs-typescript-v5.md](../react-nextjs-typescript-v5.md) for the full spec system documentation.
+See `docs/project_prompt.md` for the full schema.
 
 ## Available Scripts
 
